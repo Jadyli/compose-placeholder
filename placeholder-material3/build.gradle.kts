@@ -1,23 +1,33 @@
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+
 plugins {
-  id("com.eygraber.conventions-kotlin-multiplatform")
-  id("com.eygraber.conventions-android-kmp-library")
-  id("com.eygraber.conventions-compose-jetbrains")
-  id("com.eygraber.conventions-detekt2")
-  id("com.eygraber.conventions-publish-maven-central")
+  alias(libs.plugins.android.kotlin.multiplatform.library)
+  alias(libs.plugins.compose)
+  alias(libs.plugins.compose.compiler)
+  alias(libs.plugins.kotlin.multiplatform)
+  alias(libs.plugins.maven.publish)
 }
 
 kotlin {
-  defaultKmpTargets(
-    project = project,
-    androidNamespace = "com.eygraber.compose.placeholder.material3",
-  )
+  explicitApi()
+
+  androidLibrary {
+    namespace = "com.eygraber.compose.placeholder.material3"
+    compileSdk = libs.versions.android.sdk.compile.get().toInt()
+    minSdk = libs.versions.android.sdk.min.get().toInt()
+  }
+  iosArm64()
+  iosSimulatorArm64()
+  ohosArm64()
+  jvm("desktop")
+  js { browser() }
+  @OptIn(ExperimentalWasmDsl::class)
+  wasmJs { browser() }
 
   sourceSets {
-    commonMain {
-      dependencies {
-        api(projects.placeholder)
-        implementation(libs.compose.material3)
-      }
+    commonMain.dependencies {
+      api(projects.placeholder)
+      implementation(libs.compose.material3)
     }
   }
 }

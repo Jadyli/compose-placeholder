@@ -5,8 +5,9 @@ android-sdk-compile = "35"
 android-sdk-target = "35"
 android-sdk-min = "23"
 
-composeJetbrains = "1.11.1"
-composeMaterial3Jetbrains = "1.9.0"
+composeJetbrains = "2.17.0-2.0.21-ohos"
+composeJetbrainsPlugin = "1.7.3"
+composeMaterial3Jetbrains = "2.17.0-2.0.21-ohos"
 
 conventions = "0.0.100"
 
@@ -17,39 +18,44 @@ dokka = "2.2.0"
 
 imageLoader = "1.10.0"
 
-kotlin = "2.4.0"
+kotlin = "2.0.21-KBA-010"
 
 kotest = "6.1.11"
 
-kotlinx-coroutines = "1.11.0"
+kotlinx-coroutines = "1.8.0-KBA-001"
 
 ktlint = "1.8.0"
 ktlintCustomRules = "0.1.1"
 
-publish = "0.36.0"
+publish = "0.29.0"
 
 [plugins]
 conventions = { id = "com.eygraber.conventions", version.ref = "conventions" }
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+compose = { id = "org.jetbrains.compose", version.ref = "composeJetbrainsPlugin" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "publish" }
 
 [libraries]
 buildscript-android = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 buildscript-androidCacheFix = { module = "gradle.plugin.org.gradle.android:android-cache-fix-gradle-plugin", version = "3.0.3" }
 buildscript-compose-compiler = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
-buildscript-compose-jetbrains = { module = "org.jetbrains.compose:compose-gradle-plugin", version.ref = "composeJetbrains" }
+buildscript-compose-jetbrains = { module = "org.jetbrains.compose:compose-gradle-plugin", version.ref = "composeJetbrainsPlugin" }
 buildscript-detekt = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 buildscript-dokka = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
 buildscript-kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 buildscript-publish = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "publish" }
 
-compose-animation = { module = "org.jetbrains.compose.animation:animation", version.ref="composeJetbrains" }
-compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeJetbrains" }
-compose-material = { module = "org.jetbrains.compose.material:material", version.ref = "composeJetbrains" }
-compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "composeMaterial3Jetbrains" }
-compose-materialIcons = "org.jetbrains.compose.material:material-icons-core:1.7.3"
-compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeJetbrains" }
-compose-runtimeSaveable = { module = "org.jetbrains.compose.runtime:runtime-saveable", version.ref = "composeJetbrains" }
-compose-uiTest = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "composeJetbrains" }
-compose-uiUtil = { module = "org.jetbrains.compose.ui:ui-util", version.ref = "composeJetbrains" }
+compose-animation = { module = "com.tencent.kuikly-open:compose", version.ref="composeJetbrains" }
+compose-foundation = { module = "com.tencent.kuikly-open:compose", version.ref = "composeJetbrains" }
+compose-material = { module = "com.tencent.kuikly-open:compose", version.ref = "composeJetbrains" }
+compose-material3 = { module = "com.tencent.kuikly-open:compose", version.ref = "composeMaterial3Jetbrains" }
+compose-materialIcons = "com.tencent.kuikly-open:compose-icons-core:1.7.3"
+compose-runtime = { module = "com.tencent.kuikly-open.compose.runtime:runtime", version = "1.7.3-kuikly1" }
+compose-runtimeSaveable = { module = "com.tencent.kuikly-open.compose.runtime:runtime-saveable", version = "1.7.3-kuikly1" }
+compose-uiTest = { module = "com.tencent.kuikly-open:compose", version.ref = "composeJetbrains" }
+compose-uiUtil = { module = "com.tencent.kuikly-open:compose", version.ref = "composeJetbrains" }
 
 detektCompose = { module = "io.nlopez.compose.rules:detekt", version.ref = "detektCompose" }
 
@@ -66,8 +72,8 @@ ktlint = { module = "com.pinterest.ktlint:ktlint-bom", version.ref = "ktlint" }
 # noinspection UnusedVersionCatalogEntry
 ktlintCustomRules = { module = "com.eygraber.ktlint.rules:ktlint-rules", version.ref = "ktlintCustomRules" }
 
-test-compose-android-uiJunit = { module = "androidx.compose.ui:ui-test-junit4" }
-test-compose-android-uiTestManifest = { module = "androidx.compose.ui:ui-test-manifest" }
-test-compose-desktop-uiJunit = { module = "org.jetbrains.compose.ui:ui-test-junit4", version.ref = "composeJetbrains" }
+test-compose-android-uiJunit = { module = "com.tencent.kuikly-open:compose", version.ref = "composeJetbrains" }
+test-compose-android-uiTestManifest = { module = "com.tencent.kuikly-open:compose", version.ref = "composeJetbrains" }
+test-compose-desktop-uiJunit = { module = "com.tencent.kuikly-open:compose-test-junit4", version.ref = "composeJetbrains" }
 test-kotest-assertions = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 test-robolectric = "org.robolectric:robolectric:4.16.1"

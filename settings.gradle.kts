@@ -12,6 +12,11 @@ pluginManagement {
     }
 
     mavenCentral()
+    maven("https://maven.aliyun.com/repository/public")
+    maven("https://maven.aliyun.com/repository/central")
+    maven("https://maven.aliyun.com/repository/google")
+    maven("https://mirrors.tencent.com/nexus/repository/maven-tencent/")
+    maven("https://mirrors.tencent.com/nexus/repository/gradle-plugins/")
 
     maven("https://oss.sonatype.org/content/repositories/snapshots") {
       mavenContent {
@@ -36,6 +41,11 @@ dependencyResolutionManagement {
   // repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
 
   repositories {
+    maven("https://maven.aliyun.com/repository/public")
+    maven("https://maven.aliyun.com/repository/central")
+    maven("https://maven.aliyun.com/repository/google")
+    maven("https://mirrors.tencent.com/nexus/repository/maven-tencent/")
+    maven("https://mirrors.tencent.com/nexus/repository/gradle-plugins/")
     addCommonRepositories(
       includeMavenCentral = true,
       includeMavenCentralSnapshots = true,
@@ -53,9 +63,8 @@ plugins {
 rootProject.name = "compose-placeholder"
 
 include(":placeholder")
-include(":placeholder-material")
 include(":placeholder-material3")
-include(":sample")
+// Sample is intentionally excluded in the vendored build.
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 

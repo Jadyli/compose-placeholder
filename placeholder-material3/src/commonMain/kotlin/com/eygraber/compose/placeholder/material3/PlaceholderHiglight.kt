@@ -17,8 +17,8 @@
 
 package com.eygraber.compose.placeholder.material3
 
-import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.InfiniteRepeatableSpec
+import com.tencent.kuikly.compose.animation.core.AnimationSpec
+import com.tencent.kuikly.compose.animation.core.InfiniteRepeatableSpec
 import androidx.compose.runtime.Composable
 import com.eygraber.compose.placeholder.PlaceholderDefaults
 import com.eygraber.compose.placeholder.PlaceholderHighlight

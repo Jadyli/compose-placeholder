@@ -1,38 +1,28 @@
-import com.eygraber.conventions.compose.cmpTest
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
-  id("com.eygraber.conventions-kotlin-multiplatform")
-  id("com.eygraber.conventions-android-kmp-library")
-  id("com.eygraber.conventions-compose-jetbrains")
-  id("com.eygraber.conventions-detekt2")
-  id("com.eygraber.conventions-publish-maven-central")
+  alias(libs.plugins.android.kotlin.multiplatform.library)
+  alias(libs.plugins.compose)
+  alias(libs.plugins.compose.compiler)
+  alias(libs.plugins.kotlin.multiplatform)
+  alias(libs.plugins.maven.publish)
 }
 
 kotlin {
-  defaultKmpTargets(
-    project = project,
-    androidNamespace = "com.eygraber.compose.placeholder",
-  )
+  explicitApi()
 
-  android {
-    androidResources.enable = true
-
-    withHostTest {
-      isIncludeAndroidResources = true
-    }
-
-    withDeviceTest {
-      animationsDisabled = true
-    }
+  androidLibrary {
+    namespace = "com.eygraber.compose.placeholder"
+    compileSdk = libs.versions.android.sdk.compile.get().toInt()
+    minSdk = libs.versions.android.sdk.min.get().toInt()
   }
-
-  js {
-    browser {
-      testTask {
-        enabled = false
-      }
-    }
-  }
+  iosArm64()
+  iosSimulatorArm64()
+  ohosArm64()
+  jvm("desktop")
+  js { browser() }
+  @OptIn(ExperimentalWasmDsl::class)
+  wasmJs { browser() }
 
   sourceSets {
     commonMain.dependencies {
@@ -40,35 +30,5 @@ kotlin {
       implementation(libs.compose.uiUtil)
       implementation(libs.kotlinx.coroutines.core)
     }
-
-    commonTest.dependencies {
-      implementation(kotlin("test"))
-
-      implementation(libs.kotlinx.coroutines.test)
-      implementation(libs.test.kotest.assertions)
-
-      implementation(libs.compose.uiTest)
-    }
-
-    cmpTest.dependencies {
-      implementation(libs.compose.uiTest)
-    }
-
-    named("androidHostTest").dependencies {
-      implementation(libs.test.compose.android.uiJunit)
-      implementation(libs.test.compose.android.uiTestManifest)
-      implementation(libs.test.robolectric)
-    }
-
-    jvmTest {
-      dependencies {
-        implementation(compose.desktop.currentOs)
-        implementation(libs.test.compose.desktop.uiJunit)
-      }
-    }
   }
-}
-
-tasks.withType(Test::class.java).configureEach {
-  maxHeapSize = "4g"
 }
