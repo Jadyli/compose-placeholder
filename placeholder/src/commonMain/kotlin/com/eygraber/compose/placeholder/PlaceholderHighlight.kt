@@ -20,13 +20,11 @@ package com.eygraber.compose.placeholder
 import com.tencent.kuikly.compose.animation.core.AnimationSpec
 import com.tencent.kuikly.compose.animation.core.InfiniteRepeatableSpec
 import androidx.compose.runtime.Stable
-import com.tencent.kuikly.compose.ui.geometry.Offset
 import com.tencent.kuikly.compose.ui.geometry.Size
 import com.tencent.kuikly.compose.ui.graphics.Brush
 import com.tencent.kuikly.compose.ui.graphics.Color
 import com.tencent.kuikly.compose.ui.graphics.SolidColor
 import com.tencent.kuikly.compose.ui.util.lerp
-import kotlin.math.max
 
 /**
  * A class which provides a brush to paint placeholder based on progress.
@@ -120,15 +118,7 @@ private data class Shimmer(
   override fun brush(
     progress: Float,
     size: Size,
-  ): Brush = Brush.radialGradient(
-    colors = listOf(
-      highlightColor.copy(alpha = 0f),
-      highlightColor,
-      highlightColor.copy(alpha = 0f),
-    ),
-    center = Offset(x = 0f, y = 0f),
-    radius = (max(size.width, size.height) * progress * 2).coerceAtLeast(0.01f),
-  )
+  ): Brush = shimmerBrush(highlightColor, progress, size)
 
   override fun alpha(progress: Float): Float = when {
     // From 0f...ProgressForOpaqueAlpha we animate from 0..1
@@ -145,3 +135,9 @@ private data class Shimmer(
     )
   }
 }
+
+internal expect fun shimmerBrush(
+  highlightColor: Color,
+  progress: Float,
+  size: Size,
+): Brush

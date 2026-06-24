@@ -1,5 +1,5 @@
 [versions]
-agp = "9.2.1"
+agp = "8.5.2"
 
 android-sdk-compile = "35"
 android-sdk-target = "35"
@@ -31,7 +31,7 @@ publish = "0.29.0"
 
 [plugins]
 conventions = { id = "com.eygraber.conventions", version.ref = "conventions" }
-android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
 compose = { id = "org.jetbrains.compose", version.ref = "composeJetbrainsPlugin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
